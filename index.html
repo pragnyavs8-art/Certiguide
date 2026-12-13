@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CertiGuide - Certificate Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>CertiGuide</h1>
+        <p>Certificate Management System</p>
+    </header>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Add Certificate</a>
+        <a href="#">View Certificates</a>
+    </nav>
+
+    <main>
+        <h2>Welcome to CertiGuide</h2>
+        <p>Manage all your certificates in one place.</p>
+        <section class="project-intro">
+    <h2>Your Certificates, All in One Place!</h2>
+
+    <p>
+        CertiGuide is a Certificate Management System
+        designed to help users organize, manage and
+        access their certificates easily.
+    </p>
+
+    <p>
+        Upload, view, download, update and securely
+        maintain your certificate records.
+    </p>
+</section>
+
+        <div class="buttons">
+    <button onclick="showAddForm()">Add Certificate</button>
+    <button onclick="showCertificates()">View Certificates</button>
+    <button onclick="searchCertificate()">Search Certificate</button>
+    <button onclick="updateCertificate()">Update Certificate</button>
+    <button onclick="deleteCertificate()">Delete Certificate</button>
+    <button onclick="backupCertificates()">
+    Download Backup
+</button>
+<button onclick="document.getElementById('backupFile').click()">
+    Restore Backup
+</button>
+<input
+    type="file"
+    id="backupFile"
+    accept=".json"
+    onchange="restoreBackup()"
+    style="display:none;"
+>
+</div>
+
+<div id="addForm" style="display:none;">
+    <h2>Add New Certificate</h2>
+
+    <input type="text" id="certificateId" placeholder="Certificate ID">
+    <input type="text" id="certificateName" placeholder="Certificate Name">
+    <input type="text" id="organization" placeholder="Organization">
+    <input type="text" id="category" placeholder="Category">
+    <input type="date" id="completionDate">
+
+    <label for="certificateFile">
+    Upload Certificate (PDF / JPG / PNG)
+</label>
+
+<input
+    type="file"
+    id="certificateFile"
+    accept=".pdf,.jpg,.jpeg,.png"
+>
+   
+    <button onclick="addCertificate()">Save Certificate</button>
+</div>
+
+
+<div class="dashboard">
+
+    <div class="dashboard-card">
+        <h3>Total Certificates</h3>
+        <p id="totalCertificates">0</p>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>Total Categories</h3>
+        <p id="totalCategories">0</p>
+    </div>
+
+    <div class="dashboard-card">
+        <h3>Total Organizations</h3>
+        <p id="totalOrganizations">0</p>
+    </div>
+
+</div>
+
+<section class="recent-section">
+    <h2>Recent Certificates</h2>
+    <div id="recentCertificates">
+        <p>No certificates added yet.</p>
+    </div>
+</section>
+
+<div id="certificateList"></div>
+
+    </main>
+
+    <footer>
+        <p>CertiGuide © 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
